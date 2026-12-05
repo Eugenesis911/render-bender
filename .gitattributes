@@ -1,0 +1,2 @@
+# Рабочая копия всегда в LF: prettier (endOfLine: lf) не падает после checkout на Windows с core.autocrlf=true
+* text=auto eol=lf

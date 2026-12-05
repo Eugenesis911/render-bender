@@ -1,0 +1,33 @@
+name: Bug
+description: Something doesn't work as described
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, what you got instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open a board
+        2. …
+  - type: input
+    id: version
+    attributes:
+      label: Version and OS
+      placeholder: 0.4.0, Windows 11
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: >-
+        Header → "logs" opens the log folder. Paste the lines around the error from today's file. Keys are already
+        masked there, but check before posting.
+      render: json

@@ -1,0 +1,69 @@
+/* 05 · Dusk Studio — «притушенная бумага» вокруг (серо-бежевая, не белая), тёмный холст под картинками.
+   Зонирование сильнее, чем в Night, но без сияния белого; линии серые, акцент тёплый, приглушённый. */
+:root {
+  --font: 'Manrope', system-ui, sans-serif;
+  --mono: 'Geist Mono', Consolas, monospace;
+  --bg: #a9a69d;
+  --panel: #c4c1b7;
+  --card: #cfccc2;
+  --canvas: #15161a;
+  --canvas-fg: #d6d3cb;
+  --card-canvas: #1c1d22;
+  --img-bg: #222328;
+  --fg: #26251f;
+  --muted: #5f5d55;
+  --accent: #c7843a;
+  --accent-line: #a56a2a;
+  --on-accent: #1a1409;
+  --warn: #c76a4e;
+  --ok: #6f9a5c;
+  --sel: #b4b1a6;
+  --pill: #b9b6ab;
+  --input: #d6d3c9;
+  --code: #1c1d22;
+  --code-fg: #d9a558;
+  --badge: rgb(21 22 26 / 85%);
+  --badge-fg: #d6d3cb;
+  --badge-line: 1px solid rgb(255 255 255 / 10%);
+  --zone: rgb(212 120 92 / 24%);
+  --zone-line: rgb(212 120 92 / 75%);
+  --line: 1px solid #8e8b81;
+  --line-soft: 1px solid #a3a095;
+  --canvas-line: 1px solid #2a2b31;
+  --canvas-line-c: #2f3036;
+  --gap: 6px;
+  --r: 6px; --r-sm: 4px; --r-pill: 999px; --r-dot: 2px;
+  --shadow: none; --shadow-sm: none; --shadow-btn: none; --shadow-card: none;
+  --shadow-lg: 0 20px 50px rgb(0 0 0 / 35%);
+}
+.app { grid-template-columns: 224px 380px 1fr 264px; }
+.notes { right: 288px; }
+.brand-mark { background: #26251f; color: #d6d3cb; }
+.tabs a { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+.tabs a.on { background: #26251f; color: #d9a558; }
+.chip.total { background: #26251f; color: #d9a558; border-color: #26251f; }
+.row.on { background: #26251f; color: #d6d3cb; border-color: #26251f; }
+.row.on em { color: #9a988f; }
+.row.board.on { color: #d9a558; }
+.row.board.on em { color: #d9a558; opacity: .7; }
+.pcard-h { background: #b9b6ab; }
+.feed .btn { background: #22232a; color: #c9c6be; border-color: #3a3b42; }
+.f { color: #8f8d85; border-color: #2a2b31; }
+.f.on { background: #d6d3cb; color: #15161a; }
+.feed .mono { color: #9a988f; }
+.group-h b { background: #d9a558; color: #1a1409; border-radius: 3px; padding: 1px 7px; }
+.card { border-color: #2a2b31; }
+.card:hover { border-color: #5a5b63; }
+.card.picked { outline-color: #d9a558; }
+.acts button { color: #9a988f; border-color: #2a2b31; }
+.acts button:hover { color: #fff; border-color: #8a8b92; }
+.acts button.on { background: #d9a558; color: #1a1409; border-color: #d9a558; }
+.tag.work { background: #d9a558; color: #1a1409; }
+.tag.bank { background: #d6d3cb; color: #15161a; }
+.tag.note { background: var(--warn); color: #1a1409; }
+.notes-pill { background: #26251f; color: #d9a558; border-color: #26251f; }
+.notes-pill em { background: #d9a558; color: #1a1409; }
+.preset b.on, .seg b.on, .ars i.on { background: #26251f; color: #d9a558; }
+.est { background: #26251f; color: #d6d3cb; border-color: #26251f; }
+.k.rule { background: #26251f; color: #d6d3cb; }
+.k.bug { background: var(--warn); color: #1a1409; }

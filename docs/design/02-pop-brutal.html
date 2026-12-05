@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Render Bender — Pop Brutal · Neo-brutalism</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Общая раскладка для всех тем. Цвета, шрифты, радиусы и тени задаёт тема через переменные. */
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 13px/1.4 var(--font); -webkit-font-smoothing: antialiased; overflow: hidden; }
+a { color: inherit; text-decoration: none; }
+button, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+.mono { font-family: var(--mono); font-size: 11px; letter-spacing: .02em; }
+.muted { color: var(--muted); }
+.small { font-size: 10px; }
+svg { display: block; }
+
+.app {
+  height: 100vh; display: grid;
+  grid-template-columns: 232px 400px 1fr 272px;
+  grid-template-rows: 48px 1fr;
+  grid-template-areas: "top top top top" "side chat feed gen";
+  gap: var(--gap);
+  padding: var(--gap);
+}
+
+/* top */
+.top { grid-area: top; display: flex; align-items: center; gap: 18px; padding: 0 14px; background: var(--panel); border: var(--line); box-shadow: var(--shadow); border-radius: var(--r); }
+.brand { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-weight: 600; }
+.brand-mark { display: grid; place-items: center; width: 26px; height: 26px; background: var(--fg); color: var(--bg); font-weight: 700; border-radius: var(--r-sm); }
+.brand-ver { color: var(--muted); font-weight: 400; }
+.crumbs { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; }
+.crumbs .sep { color: var(--muted); }
+.dot { display: inline-block; width: 8px; height: 8px; background: var(--c); margin-right: 6px; border-radius: var(--r-dot); }
+.tabs { display: flex; gap: 2px; margin-left: auto; }
+.tabs a { padding: 6px 12px; border-radius: var(--r-sm); font-weight: 600; }
+.tabs a em { font-style: normal; font-family: var(--mono); font-size: 10px; margin-left: 6px; color: var(--muted); }
+.tabs a.on { background: var(--accent); color: var(--on-accent); }
+.tabs a.on em { color: inherit; opacity: .7; }
+.spend { display: flex; gap: 6px; }
+.chip { font-family: var(--mono); font-size: 11px; padding: 4px 8px; border: var(--line); border-radius: var(--r-sm); }
+.chip b { font-weight: 600; color: var(--muted); margin-right: 6px; }
+.chip.total { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.chip.total b { color: inherit; margin: 0 0 0 4px; }
+.kbd { font-family: var(--mono); font-size: 11px; padding: 4px 8px; border: var(--line); background: transparent; border-radius: var(--r-sm); }
+
+/* side */
+.side { grid-area: side; display: flex; flex-direction: column; gap: 14px; padding: 12px; background: var(--panel); border: var(--line); box-shadow: var(--shadow); border-radius: var(--r); overflow: auto; }
+.side-h { font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.row { display: flex; align-items: center; padding: 6px 8px; border-radius: var(--r-sm); width: 100%; background: transparent; border: 1px solid transparent; text-align: left; }
+.row em { margin-left: auto; font-style: normal; font-family: var(--mono); font-size: 10px; color: var(--muted); }
+.row.board { padding-left: 22px; }
+.row.on { background: var(--sel); border: var(--line-soft); }
+.row.proj { font-weight: 700; }
+.row.add { color: var(--muted); font-family: var(--mono); font-size: 11px; }
+.side-foot { margin-top: auto; font-family: var(--mono); font-size: 10px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.st { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+
+/* chat */
+.chat { grid-area: chat; display: flex; flex-direction: column; background: var(--panel); border: var(--line); box-shadow: var(--shadow); border-radius: var(--r); min-height: 0; }
+.lessons { display: flex; flex-wrap: wrap; gap: 4px; padding: 8px 10px; border-bottom: var(--line); align-items: center; }
+.lbl { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-right: 4px; }
+.pill { font-family: var(--mono); font-size: 10px; padding: 2px 7px; border: var(--line-soft); border-radius: var(--r-pill); background: var(--pill); }
+.pill.off { opacity: .4; text-decoration: line-through; }
+.pill.add { background: transparent; }
+.msgs { flex: 1; overflow: auto; padding: 12px; display: flex; flex-direction: column; gap: 14px; }
+.msg p { margin: 4px 0; }
+.who { font-family: var(--mono); font-size: 10px; color: var(--muted); display: flex; gap: 8px; }
+.who time { margin-left: auto; }
+.msg.me { padding-left: 24px; }
+.atts, .refs { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.att { font-family: var(--mono); font-size: 10px; padding: 3px 7px; border: var(--line-soft); border-radius: var(--r-sm); }
+.pcard { margin-top: 8px; border: var(--line); border-radius: var(--r); overflow: hidden; background: var(--card); box-shadow: var(--shadow-sm); }
+.pcard-h, .pcard-f { display: flex; align-items: center; justify-content: space-between; padding: 7px 10px; }
+.pcard-h { border-bottom: var(--line); }
+.pcard-f { border-top: var(--line); }
+.pcard pre { margin: 0; padding: 10px; font: 11px/1.45 var(--mono); background: var(--code); color: var(--code-fg); white-space: pre-wrap; word-break: break-word; }
+code { font-family: var(--mono); font-size: 11px; background: var(--pill); padding: 0 4px; }
+.composer { border-top: var(--line); padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.composer textarea, .notes-box textarea { width: 100%; resize: none; padding: 8px; background: var(--input); border: var(--line); border-radius: var(--r-sm); }
+.composer-f, .notes-f { display: flex; justify-content: space-between; align-items: center; }
+.ref { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 10px; padding: 3px 7px 3px 3px; border: var(--line); border-radius: var(--r-sm); background: var(--card); }
+.ref svg { width: 22px; height: 22px; background: #f5e9d6; border-radius: var(--r-sm); }
+.ref em { font-style: normal; color: var(--muted); }
+.ref.add { padding: 3px 8px; background: transparent; border-style: dashed; }
+.refs.col { flex-direction: column; align-items: flex-start; }
+
+/* buttons */
+.btn { padding: 6px 12px; border: var(--line); background: var(--card); border-radius: var(--r-sm); font-weight: 600; box-shadow: var(--shadow-btn); }
+.btn.sm { padding: 3px 8px; font-size: 11px; font-weight: 500; font-family: var(--mono); }
+.btn.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent-line); }
+.btn.big { padding: 11px; font-size: 14px; width: 100%; }
+
+/* feed */
+.feed { grid-area: feed; display: flex; flex-direction: column; gap: 14px; padding: 12px 14px; background: var(--canvas); border: var(--line); box-shadow: var(--shadow); border-radius: var(--r); overflow: auto; color: var(--canvas-fg); }
+.feed-h { display: flex; justify-content: space-between; align-items: center; }
+.filters { display: flex; gap: 4px; }
+.f { font-family: var(--mono); font-size: 11px; padding: 3px 9px; border: var(--canvas-line); border-radius: var(--r-pill); }
+.f.on { background: var(--canvas-fg); color: var(--canvas); }
+.view { display: flex; gap: 8px; align-items: center; }
+.group-h { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; padding-bottom: 6px; border-bottom: var(--canvas-line); }
+.group-h b { font-family: var(--mono); font-size: 12px; background: var(--canvas-fg); color: var(--canvas); padding: 1px 6px; }
+.group-sp { flex: 1; }
+/* ширина карточки зависит от AR группы: от --cw до 1.25×, без растягивания на всю строку */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, var(--cw)); justify-content: start; gap: 10px; }
+.card { border: var(--canvas-line); background: var(--card-canvas); border-radius: var(--r); overflow: hidden; box-shadow: var(--shadow-card); position: relative; }
+.card.picked { outline: 2px solid var(--accent); outline-offset: -2px; }
+.card.failed .img { background: repeating-linear-gradient(45deg, transparent 0 8px, rgb(255 80 80 / 10%) 8px 16px); }
+.img { position: relative; aspect-ratio: var(--ar); display: grid; place-items: center; background: var(--img-bg); overflow: hidden; }
+.img > svg { width: 100%; height: 100%; }
+.img.tall > svg { width: 100%; height: 60%; }
+.badges { position: absolute; left: 6px; bottom: 6px; display: flex; gap: 3px; }
+.badges span { font-family: var(--mono); font-size: 9.5px; padding: 2px 5px; background: var(--badge); color: var(--badge-fg); border: var(--badge-line); border-radius: var(--r-sm); backdrop-filter: blur(4px); }
+.tag { position: absolute; top: 6px; left: 6px; font-family: var(--mono); font-size: 9.5px; padding: 2px 6px; border-radius: var(--r-sm); font-weight: 600; }
+.tag.work { background: var(--accent); color: var(--on-accent); }
+.tag.bank { background: var(--fg); color: var(--bg); }
+.tag.note { background: var(--warn); color: #111; }
+.card-f { display: flex; justify-content: space-between; align-items: center; padding: 5px 6px 5px 8px; border-top: var(--canvas-line); }
+.acts { display: flex; gap: 2px; }
+.acts button { width: 24px; height: 22px; border: var(--canvas-line); background: transparent; color: inherit; font-size: 11px; border-radius: var(--r-sm); }
+.acts button.on { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.prog { position: absolute; inset: 0; display: grid; place-items: center; }
+.prog i { width: 60%; height: 4px; background: var(--canvas-line-c); position: relative; overflow: hidden; }
+.prog i::after { content: ""; position: absolute; left: -40%; top: 0; width: 40%; height: 100%; background: var(--accent); animation: run 1.2s linear infinite; }
+@keyframes run { to { left: 100%; } }
+.running .img > .mono { position: absolute; bottom: 28px; color: var(--muted); }
+.err { font-family: var(--mono); font-size: 10px; color: #e5484d; padding: 10px; text-align: center; }
+.zones { position: absolute; inset: 0; pointer-events: none; }
+.z { position: absolute; background: var(--zone); outline: 1px dashed var(--zone-line); }
+.z.t { top: 0; left: 0; right: 0; height: 14%; }
+.z.b { bottom: 0; left: 0; right: 0; height: 35%; }
+.z.l { top: 14%; bottom: 35%; left: 0; width: 6%; }
+.z.r { top: 14%; bottom: 35%; right: 0; width: 6%; }
+.z.btn { right: 6%; bottom: 35%; width: 14%; height: 5%; }
+
+/* gen */
+.gen { grid-area: gen; display: flex; flex-direction: column; gap: 10px; padding: 12px; background: var(--panel); border: var(--line); box-shadow: var(--shadow); border-radius: var(--r); overflow: auto; }
+.gen-h { display: flex; justify-content: space-between; align-items: center; }
+.preset, .seg { display: inline-flex; border: var(--line); border-radius: var(--r-sm); overflow: hidden; }
+.preset b, .seg b { font-family: var(--mono); font-size: 10.5px; font-weight: 500; padding: 4px 8px; border-right: var(--line-soft); cursor: pointer; }
+.preset b:last-child, .seg b:last-child { border-right: 0; }
+.preset b.on, .seg b.on { background: var(--fg); color: var(--bg); }
+.seg.dis { opacity: .35; }
+.seg.xs b { padding: 2px 6px; }
+.fld { display: flex; flex-direction: column; gap: 5px; }
+.fld > span { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.fld small { text-transform: none; letter-spacing: 0; margin-left: 4px; }
+.fld select { padding: 6px 8px; background: var(--input); border: var(--line); border-radius: var(--r-sm); font-family: var(--mono); font-size: 11px; }
+.ars { display: flex; gap: 5px; flex-wrap: wrap; }
+.ars i { font-style: normal; font-family: var(--mono); font-size: 9.5px; display: grid; place-items: center; width: calc(var(--w) * 1px * 2.2 + 10px); height: calc(var(--h) * 1px * 2.2 + 10px); min-width: 30px; min-height: 30px; max-width: 54px; border: var(--line); border-radius: var(--r-sm); cursor: pointer; }
+.ars i.on { background: var(--fg); color: var(--bg); }
+.pills { display: flex; gap: 4px; flex-wrap: wrap; }
+.est { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11px; padding: 8px 10px; background: var(--pill); border: var(--line-soft); border-radius: var(--r-sm); margin-top: auto; }
+
+/* notes widget */
+/* виджет живёт над лентой, панель генерации не перекрывает */
+.notes { position: fixed; right: 296px; bottom: 18px; z-index: 50; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.notes-pill { padding: 8px 14px; background: var(--fg); color: var(--bg); border: var(--line); border-radius: var(--r-pill); font-weight: 700; box-shadow: var(--shadow); }
+.notes-pill em { font-style: normal; font-family: var(--mono); margin-left: 8px; background: var(--accent); color: var(--on-accent); padding: 0 6px; border-radius: var(--r-pill); }
+.notes-box { width: 340px; background: var(--panel); border: var(--line); border-radius: var(--r); box-shadow: var(--shadow-lg); padding: 10px; display: none; flex-direction: column; gap: 8px; }
+.notes.open .notes-box { display: flex; }
+.notes-h { display: flex; align-items: center; gap: 10px; }
+.notes-h .x { margin-left: auto; background: transparent; border: var(--line); width: 24px; height: 22px; border-radius: var(--r-sm); }
+.notes ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.notes li { display: flex; gap: 8px; align-items: baseline; padding: 5px 6px; border: var(--line-soft); border-radius: var(--r-sm); font-size: 12px; }
+.notes li time { margin-left: auto; font-family: var(--mono); font-size: 10px; color: var(--muted); }
+.k { font-style: normal; font-family: var(--mono); font-size: 9.5px; padding: 1px 5px; border-radius: var(--r-sm); font-weight: 600; flex-shrink: 0; }
+.k.idea { background: var(--accent); color: var(--on-accent); }
+.k.rule { background: var(--fg); color: var(--bg); }
+.k.bug { background: var(--warn); color: #111; }
+
+/* ---- theme: Pop Brutal · Neo-brutalism ---- */
+/* 02 · Pop Brutal — нео-брутализм: толстые обводки, офсетные тени, цветные блоки (жёлтый/синий/красный). */
+:root {
+  --font: 'Inter', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', Consolas, monospace;
+  --bg: #f4efe3;
+  --panel: #fffdf7;
+  --card: #fff;
+  --canvas: #fffdf7;
+  --canvas-fg: #111;
+  --card-canvas: #fff;
+  --img-bg: #efe9da;
+  --fg: #111;
+  --muted: #6e6a60;
+  --accent: #ffd400;
+  --accent-line: #111;
+  --on-accent: #111;
+  --warn: #ff4d3d;
+  --ok: #22c55e;
+  --sel: #ffd400;
+  --pill: #f3eedd;
+  --input: #fff;
+  --code: #1d4ed8;
+  --code-fg: #fff;
+  --badge: #fff;
+  --badge-fg: #111;
+  --badge-line: 1.5px solid #111;
+  --zone: rgb(255 77 61 / 25%);
+  --zone-line: #ff4d3d;
+  --line: 2px solid #111;
+  --line-soft: 1.5px solid #111;
+  --canvas-line: 2px solid #111;
+  --canvas-line-c: #ddd6c3;
+  --gap: 10px;
+  --r: 10px; --r-sm: 6px; --r-pill: 999px; --r-dot: 50%;
+  --shadow: 4px 4px 0 #111; --shadow-sm: 3px 3px 0 #111; --shadow-btn: 2px 2px 0 #111; --shadow-card: 3px 3px 0 #111;
+  --shadow-lg: 6px 6px 0 #111;
+}
+body { font-weight: 500; }
+.brand-name, .group-h b, .notes-pill, .tabs a.on { font-family: 'Archivo Black', var(--font); font-weight: 400; }
+.brand-mark { background: #ff4d3d; color: #fff; border: 2px solid #111; }
+.tabs a { border: 2px solid transparent; }
+.tabs a.on { border-color: #111; box-shadow: 2px 2px 0 #111; }
+.chip { background: #fff; }
+.chip.total { background: #1d4ed8; color: #fff; border-color: #111; }
+.row.on { box-shadow: 2px 2px 0 #111; }
+.row.proj.on { background: #fff; }
+.side-h { color: #111; font-weight: 600; }
+.side-sec:nth-child(2) .side-h { background: #3b82f6; color: #fff; display: inline-block; padding: 2px 6px; }
+.side-sec:nth-child(3) .side-h { background: #22c55e; color: #111; display: inline-block; padding: 2px 6px; }
+.side-sec:first-child .side-h { background: #ffd400; color: #111; display: inline-block; padding: 2px 6px; }
+.msg.ai .pcard { transform: rotate(-.4deg); }
+.pcard-h { background: #ffd400; }
+.btn:active { transform: translate(2px, 2px); box-shadow: none; }
+.card { transition: transform .12s; }
+.card:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 #111; }
+.card.picked { outline: 3px solid #1d4ed8; }
+.tag.work { background: #1d4ed8; color: #fff; border: 1.5px solid #111; }
+.tag.bank { border: 1.5px solid #111; }
+.tag.note { border: 1.5px solid #111; color: #fff; }
+.group-h b { background: #ff4d3d; color: #fff; border: 2px solid #111; border-radius: 6px; padding: 1px 8px; }
+.gen-h .side-h { background: #ff4d3d; color: #fff; display: inline-block; padding: 2px 6px; }
+.preset b.on { background: #1d4ed8; color: #fff; }
+.est { background: #ffd400; }
+.notes-pill { background: #ff4d3d; color: #fff; }
+.notes-pill em { background: #fff; color: #111; }
+.k.idea { background: #ffd400; }
+.k.rule { background: #1d4ed8; color: #fff; }
+.k.bug { background: #ff4d3d; color: #fff; }
+
+</style>
+</head>
+<body data-variant="02">
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- мок логотипа-ромба ACME: ромб, кольцо, голова маскота с гарнитурой -->
+    <symbol id="logo" viewBox="0 0 200 200">
+      <rect x="40" y="40" width="120" height="120" transform="rotate(45 100 100)" fill="#0b2545"/>
+      <rect x="52" y="52" width="96" height="96" transform="rotate(45 100 100)" fill="none" stroke="#ff6a00" stroke-width="5"/>
+      <circle cx="100" cy="96" r="30" fill="#f5e9d6"/>
+      <path d="M72 96a28 28 0 0 1 56 0" fill="none" stroke="#111" stroke-width="7"/>
+      <rect x="66" y="92" width="10" height="20" rx="3" fill="#111"/>
+      <rect x="124" y="92" width="10" height="20" rx="3" fill="#111"/>
+      <path d="M128 110q4 16-12 20" fill="none" stroke="#111" stroke-width="4"/>
+      <circle cx="90" cy="98" r="3" fill="#111"/><circle cx="110" cy="98" r="3" fill="#111"/>
+      <path d="M94 112q6 5 12 0" fill="none" stroke="#111" stroke-width="3"/>
+      <text x="100" y="152" text-anchor="middle" font-family="monospace" font-weight="700" font-size="15" fill="#f5e9d6">ACME</text>
+    </symbol>
+    <symbol id="ico-pin" viewBox="0 0 16 16"><path d="M9 2l5 5-3 1-2 2 1 4-2-1-2-3-3 3v-2l3-3-1-2 2-2z" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <!-- ===== TOP BAR ===== -->
+  <header class="top">
+    <div class="brand"><span class="brand-mark">RB</span><span class="brand-name">RENDER_BENDER</span><span class="brand-ver">v0.2</span></div>
+    <nav class="crumbs">
+      <a href="#">Общее</a><span class="sep">/</span>
+      <a href="#"><i class="dot" style="--c:#ff6a00"></i>Acme Freight</a><span class="sep">/</span>
+      <b>Логотип-ромб</b>
+    </nav>
+    <nav class="tabs">
+      <a class="on" href="#">Генерации<em>24</em></a>
+      <a href="#">Банк<em>3</em></a>
+      <a href="#">В работу<em>1</em></a>
+      <a href="#">Знания<em>5</em></a>
+    </nav>
+    <div class="spend">
+      <span class="chip"><b>chat</b>$1.24</span>
+      <span class="chip"><b>image</b>$7.80</span>
+      <span class="chip"><b>meta</b>$0.31</span>
+      <span class="chip total">сегодня <b>$9.35</b></span>
+    </div>
+    <button class="kbd">⌘K</button>
+  </header>
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="side">
+    <div class="side-sec">
+      <div class="side-h">/01 Пространства</div>
+      <a class="row" href="#">Общее<em>2 проекта</em></a>
+      <a class="row proj on" href="#"><i class="dot" style="--c:#ff6a00"></i>Acme Freight</a>
+      <a class="row board on" href="#">Логотип-ромб<em>24</em></a>
+      <a class="row board" href="#">Обложка FB-страницы<em>8</em></a>
+      <a class="row board" href="#">Reels · найм водителей<em>12</em></a>
+      <a class="row proj" href="#"><i class="dot" style="--c:#2563eb"></i>Steady Miles</a>
+      <a class="row board" href="#">Знак для кабины<em>4</em></a>
+      <button class="row add">+ Доска</button>
+    </div>
+    <div class="side-sec">
+      <div class="side-h">/02 Банки</div>
+      <a class="row" href="#">Закреплённые ассеты<em>6</em></a>
+      <a class="row" href="#">Референсы<em>14</em></a>
+      <a class="row" href="#">Банк креативов<em>3</em></a>
+    </div>
+    <div class="side-sec">
+      <div class="side-h">/03 Правила LLM</div>
+      <a class="row" href="#">Стиль «ромб + маскот»<em>проект</em></a>
+      <a class="row" href="#">Палитра ACME<em>орг</em></a>
+      <button class="row add">+ Правило</button>
+    </div>
+    <div class="side-foot">
+      <span class="st ok"></span>OpenRouter · 3 ключа · очередь 2/3
+    </div>
+  </aside>
+
+  <!-- ===== CHAT ===== -->
+  <section class="chat">
+    <div class="lessons">
+      <span class="lbl">Уроки в контексте</span>
+      <span class="pill">орг · палитра навы+оранж</span>
+      <span class="pill">проект · гарнитура: где кончается микрофон</span>
+      <span class="pill off">доска · Flare коверкает текст</span>
+    </div>
+    <div class="msgs">
+      <div class="msg me">
+        <div class="who">Ты<time>14:02</time></div>
+        <p>Очки оставляем из image 1, всё остальное берём из image 2. Текст по дуге убрать, оставить ACME внизу.</p>
+        <div class="atts"><span class="att">image 1 · очки</span><span class="att">image 2 · главный</span></div>
+      </div>
+      <div class="msg ai">
+        <div class="who">Claude · Opus 5.5<time>14:02</time></div>
+        <p>Собрал режим правки. image 2 — источник композиции и палитры, из image 1 беру только форму очков. Текст по дуге в <code>forbidden</code>.</p>
+        <div class="pcard">
+          <div class="pcard-h"><b>Промпт v3</b><span class="mono">parent v2 · diff</span></div>
+          <pre>{
+  "mode": "edit",
+  "keep_unchanged": ["diamond frame", "palette", "mascot pose"],
+  "changes": ["glasses ← image 1", "remove arc text"],
+  "forbidden": ["arc text", "extra icons"],
+  "composition": { "safe_margin": "8%", "text_zone": "bottom 18%" }
+}</pre>
+          <div class="pcard-f">
+            <span class="mono">sunburst · xhigh · 1:1 · auto</span>
+            <button class="btn primary">Сгенерировать ×2</button>
+          </div>
+        </div>
+      </div>
+      <div class="msg me">
+        <div class="who">Ты<time>14:09</time></div>
+        <p>Давай вариант под Reels 9:16, маскот крупно, низ свободен под CTA.</p>
+      </div>
+    </div>
+    <div class="composer">
+      <div class="refs">
+        <span class="ref"><svg><use href="#logo"/></svg>image 1 <em>очки</em></span>
+        <span class="ref"><svg><use href="#logo"/></svg>image 2 <em>главный</em></span>
+        <button class="ref add">+ референс</button>
+      </div>
+      <textarea rows="2" placeholder="Сообщение, Ctrl+V картинку, перетащи из ленты…"></textarea>
+      <div class="composer-f">
+        <span class="mono muted">opus-5.5 · ctx 18k · $0.04</span>
+        <button class="btn primary">Отправить</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEED ===== -->
+  <section class="feed">
+    <div class="feed-h">
+      <div class="filters">
+        <span class="f on">все</span><span class="f">v3</span><span class="f">9:16</span><span class="f">sunburst</span><span class="f">в банке</span>
+      </div>
+      <div class="view"><span class="mono">сетка по AR</span><button class="btn sm">зоны: вкл</button></div>
+    </div>
+
+    <!-- группа 1:1 -->
+    <div class="group" style="--ar:1/1; --cw:176px">
+      <div class="group-h">
+        <b>v3</b><span class="mono">1:1 · 4 генерации · $0.52 · 14:03</span>
+        <span class="group-sp"></span>
+        <button class="btn sm">повторить</button><button class="btn sm">diff v2</button>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="img"><svg><use href="#logo"/></svg>
+            <div class="badges"><span>sunburst</span><span>xhigh</span><span>1024×1024</span></div>
+          </div>
+          <div class="card-f">
+            <span class="mono">$0.13 · 41с</span>
+            <div class="acts"><button title="В банк">◇</button><button title="В работу">▶</button><button title="Внимание">!</button></div>
+          </div>
+        </article>
+        <article class="card picked">
+          <div class="img"><svg><use href="#logo"/></svg>
+            <div class="badges"><span>sunburst</span><span>xhigh</span><span>1024×1024</span></div>
+            <span class="tag work">в работе · FB обложка</span>
+          </div>
+          <div class="card-f">
+            <span class="mono">$0.13 · 44с</span>
+            <div class="acts"><button>◇</button><button class="on">▶</button><button>!</button></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="img"><svg><use href="#logo"/></svg>
+            <div class="badges"><span>flare</span><span>medium</span><span>1024×1024</span></div>
+            <span class="tag note">внимание −</span>
+          </div>
+          <div class="card-f">
+            <span class="mono">$0.03 · 12с</span>
+            <div class="acts"><button>◇</button><button>▶</button><button class="on">!</button></div>
+          </div>
+        </article>
+        <article class="card running">
+          <div class="img"><div class="prog"><i></i></div><span class="mono">sunburst · max · 2:18</span>
+            <div class="badges"><span>sunburst</span><span>max</span><span>—</span></div>
+          </div>
+          <div class="card-f"><span class="mono">в очереди 1/3</span><div class="acts"><button>✕</button></div></div>
+        </article>
+      </div>
+    </div>
+
+    <!-- группа 9:16 -->
+    <div class="group" style="--ar:9/16; --cw:150px">
+      <div class="group-h">
+        <b>v4</b><span class="mono">9:16 · Reels · 3 генерации · $0.41 · 14:10</span>
+        <span class="group-sp"></span>
+        <span class="mono muted">зоны Meta 9:16</span>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="img tall"><svg><use href="#logo"/></svg>
+            <div class="zones"><i class="z t"></i><i class="z b"></i><i class="z l"></i><i class="z r"></i><i class="z btn"></i></div>
+            <div class="badges"><span>sunburst</span><span>high</span><span>1024×1536</span></div>
+          </div>
+          <div class="card-f"><span class="mono">$0.11 · 38с</span><div class="acts"><button>◇</button><button>▶</button><button>!</button></div></div>
+        </article>
+        <article class="card">
+          <div class="img tall"><svg><use href="#logo"/></svg>
+            <div class="zones"><i class="z t"></i><i class="z b"></i><i class="z l"></i><i class="z r"></i><i class="z btn"></i></div>
+            <div class="badges"><span>nano-banana</span><span>2K</span><span>1152×2048</span></div>
+            <span class="tag bank">в банке</span>
+          </div>
+          <div class="card-f"><span class="mono">$0.09 · 21с</span><div class="acts"><button class="on">◇</button><button>▶</button><button>!</button></div></div>
+        </article>
+        <article class="card failed">
+          <div class="img tall"><span class="err">502 · модель упала, не тарифицировано</span>
+            <div class="badges"><span>flare</span><span>low</span><span>—</span></div>
+          </div>
+          <div class="card-f"><span class="mono">$0.00</span><div class="acts"><button>↻</button></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GENERATION PANEL ===== -->
+  <aside class="gen">
+    <div class="gen-h"><span class="side-h">/04 Генерация</span><span class="preset"><b class="on">Draft</b><b>Final</b><b>+</b></span></div>
+    <label class="fld"><span>model</span>
+      <select><option>openai/gpt-image-2.5-sunburst</option><option>openai/gpt-image-2.5-flare</option><option>google/gemini-nano-banana-2.1</option></select></label>
+    <div class="fld"><span>quality</span>
+      <div class="seg"><b>low</b><b>medium</b><b class="on">high</b><b>xhigh</b><b>max</b></div></div>
+    <div class="fld"><span>resolution <small>nano-banana</small></span>
+      <div class="seg dis"><b>1K</b><b class="on">2K</b><b>4K</b></div></div>
+    <div class="fld"><span>aspect</span>
+      <div class="ars">
+        <i style="--w:1;--h:1" class="on">1:1</i><i style="--w:4;--h:5">4:5</i><i style="--w:9;--h:16">9:16</i><i style="--w:16;--h:9">16:9</i><i style="--w:3;--h:2">3:2</i><i style="--w:21;--h:9">21:9</i>
+      </div></div>
+    <div class="fld"><span>background</span>
+      <div class="seg"><b class="on">auto</b><b>opaque</b><b>transparent</b></div></div>
+    <div class="fld row2"><span>n</span><div class="seg"><b>1</b><b class="on">2</b><b>4</b></div></div>
+    <div class="fld"><span>референсы <small>2 / 16</small></span>
+      <div class="refs col">
+        <span class="ref"><svg><use href="#logo"/></svg>image 1 <em>очки</em></span>
+        <span class="ref"><svg><use href="#logo"/></svg>image 2 <em>главный</em></span>
+      </div></div>
+    <div class="fld"><span>назначение</span>
+      <div class="pills"><span class="pill">найм водителей</span><span class="pill">FB обложка 820×312</span><span class="pill add">+</span></div></div>
+    <div class="est"><span>оценка</span><b>≈ $0.26 · 2 × xhigh</b></div>
+    <button class="btn primary big">Сгенерировать</button>
+    <div class="mono muted small">файл: acme_logo-romb_v3_sunburst-xhigh_1x1_02.png</div>
+  </aside>
+
+  <!-- ===== PM NOTES WIDGET ===== -->
+  <div class="notes open">
+    <button class="notes-pill">✎ Заметки<em>3</em></button>
+    <div class="notes-box">
+      <div class="notes-h"><b>Заметки PM</b><span class="seg xs"><b class="on">идея</b><b>правило</b><b>баг</b></span><button class="x">—</button></div>
+      <ul>
+        <li><i class="k idea">идея</i>показывать diff промпта прямо в карточке генерации<time>14:04</time></li>
+        <li><i class="k rule">правило</i>Final всегда через Sunburst xhigh+<time>13:50</time></li>
+        <li><i class="k bug">баг</i>оверлей зон не скрывается после смены AR<time>13:41</time></li>
+      </ul>
+      <textarea rows="2" placeholder="Мысль — идея, правило или баг…"></textarea>
+      <div class="notes-f"><span class="mono muted">доска · Логотип-ромб</span><button class="btn sm primary">Записать</button></div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,73 @@
+/* 04 · Night Studio — ночная работа: всё тёмное, зонирование тоном (панели светлее, холст темнее),
+   линии серые, текст тёплый off-white, один приглушённый янтарный акцент. Никакого чистого белого и чёрного. */
+:root {
+  --font: 'Manrope', system-ui, sans-serif;
+  --mono: 'Geist Mono', Consolas, monospace;
+  --bg: #0e0f11;
+  --panel: #1c1d21;
+  --card: #25262b;
+  --canvas: #121316;
+  --canvas-fg: #d6d3cb;
+  --card-canvas: #191a1e;
+  --img-bg: #1f2024;
+  --fg: #e2dfd7;
+  --muted: #8a8982;
+  --accent: #d9a558;
+  --accent-line: #d9a558;
+  --on-accent: #17130c;
+  --warn: #d4785c;
+  --ok: #8fbb7c;
+  --sel: #2a2b30;
+  --pill: #27282d;
+  --input: #141518;
+  --code: #121316;
+  --code-fg: #d9a558;
+  --badge: rgb(14 15 17 / 85%);
+  --badge-fg: #d6d3cb;
+  --badge-line: 1px solid rgb(255 255 255 / 10%);
+  --zone: rgb(212 120 92 / 22%);
+  --zone-line: rgb(212 120 92 / 70%);
+  --line: 1px solid #33343a;
+  --line-soft: 1px solid #2a2b30;
+  --canvas-line: 1px solid #24252a;
+  --canvas-line-c: #2a2b30;
+  --gap: 6px;
+  --r: 6px; --r-sm: 4px; --r-pill: 999px; --r-dot: 2px;
+  --shadow: none; --shadow-sm: none; --shadow-btn: none; --shadow-card: none;
+  --shadow-lg: 0 20px 50px rgb(0 0 0 / 45%);
+}
+.app { grid-template-columns: 224px 380px 1fr 264px; }
+.notes { right: 288px; }
+.brand-mark { background: var(--accent); color: var(--on-accent); }
+.tabs a { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.tabs a.on { background: var(--sel); color: var(--accent); box-shadow: inset 0 -2px 0 var(--accent); }
+.tabs a.on em { color: var(--muted); opacity: 1; }
+.chip.total { background: var(--sel); color: var(--accent); border-color: #3d3e45; }
+.kbd { color: var(--muted); }
+.row.on { background: var(--sel); border-color: #3d3e45; box-shadow: inset 2px 0 0 var(--accent); }
+.row.board.on { color: var(--accent); }
+.row.board.on em { color: var(--accent); opacity: .7; }
+.pill { color: #c9c6be; }
+.pcard-h { background: #202125; }
+.btn { background: var(--sel); border-color: #3d3e45; }
+.btn.primary { background: var(--accent); color: var(--on-accent); }
+.feed .btn { background: #1f2024; color: #c9c6be; border-color: #33343a; }
+.f { color: var(--muted); border-color: #2a2b30; }
+.f.on { background: #2f3036; color: var(--fg); }
+.feed .mono { color: #9a988f; }
+.group-h b { background: var(--accent); color: var(--on-accent); border-radius: 3px; padding: 1px 7px; }
+.card { border-color: #24252a; }
+.card:hover { border-color: #4a4b52; }
+.card.picked { outline-color: var(--accent); }
+.acts button { color: #9a988f; border-color: #2a2b30; }
+.acts button:hover { color: var(--fg); border-color: #6a6b72; }
+.tag.bank { background: #d6d3cb; color: #17130c; }
+.tag.note { background: var(--warn); color: #17130c; }
+.err { color: #d4785c; }
+.notes-pill { background: var(--sel); color: var(--accent); border-color: #3d3e45; }
+.notes-pill em { background: var(--accent); color: var(--on-accent); }
+.preset b.on, .seg b.on, .ars i.on { background: #3a3b42; color: var(--accent); }
+.est { background: #141518; color: var(--fg); border-color: #33343a; }
+.k.rule { background: #3a3b42; color: var(--fg); }
+.k.bug { background: var(--warn); color: #17130c; }
+textarea::placeholder { color: #6e6d67; }

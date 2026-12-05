@@ -1,0 +1,20 @@
+name: Idea
+description: A feature or a change to how something works
+labels: [idea]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do
+      description: The task and where the app gets in the way. A real example helps more than a solution.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: How it could work
+  - type: textarea
+    id: cost
+    attributes:
+      label: Money
+      description: Does it add paid LLM or image calls? Roughly how many per action?

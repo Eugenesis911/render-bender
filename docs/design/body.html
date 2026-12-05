@@ -1,0 +1,255 @@
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- мок логотипа-ромба ACME: ромб, кольцо, голова маскота с гарнитурой -->
+    <symbol id="logo" viewBox="0 0 200 200">
+      <rect x="40" y="40" width="120" height="120" transform="rotate(45 100 100)" fill="#0b2545"/>
+      <rect x="52" y="52" width="96" height="96" transform="rotate(45 100 100)" fill="none" stroke="#ff6a00" stroke-width="5"/>
+      <circle cx="100" cy="96" r="30" fill="#f5e9d6"/>
+      <path d="M72 96a28 28 0 0 1 56 0" fill="none" stroke="#111" stroke-width="7"/>
+      <rect x="66" y="92" width="10" height="20" rx="3" fill="#111"/>
+      <rect x="124" y="92" width="10" height="20" rx="3" fill="#111"/>
+      <path d="M128 110q4 16-12 20" fill="none" stroke="#111" stroke-width="4"/>
+      <circle cx="90" cy="98" r="3" fill="#111"/><circle cx="110" cy="98" r="3" fill="#111"/>
+      <path d="M94 112q6 5 12 0" fill="none" stroke="#111" stroke-width="3"/>
+      <text x="100" y="152" text-anchor="middle" font-family="monospace" font-weight="700" font-size="15" fill="#f5e9d6">ACME</text>
+    </symbol>
+    <symbol id="ico-pin" viewBox="0 0 16 16"><path d="M9 2l5 5-3 1-2 2 1 4-2-1-2-3-3 3v-2l3-3-1-2 2-2z" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <!-- ===== TOP BAR ===== -->
+  <header class="top">
+    <div class="brand"><span class="brand-mark">RB</span><span class="brand-name">RENDER_BENDER</span><span class="brand-ver">v0.2</span></div>
+    <nav class="crumbs">
+      <a href="#">Общее</a><span class="sep">/</span>
+      <a href="#"><i class="dot" style="--c:#ff6a00"></i>Acme Freight</a><span class="sep">/</span>
+      <b>Логотип-ромб</b>
+    </nav>
+    <nav class="tabs">
+      <a class="on" href="#">Генерации<em>24</em></a>
+      <a href="#">Банк<em>3</em></a>
+      <a href="#">В работу<em>1</em></a>
+      <a href="#">Знания<em>5</em></a>
+    </nav>
+    <div class="spend">
+      <span class="chip"><b>chat</b>$1.24</span>
+      <span class="chip"><b>image</b>$7.80</span>
+      <span class="chip"><b>meta</b>$0.31</span>
+      <span class="chip total">сегодня <b>$9.35</b></span>
+    </div>
+    <button class="kbd">⌘K</button>
+  </header>
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="side">
+    <div class="side-sec">
+      <div class="side-h">/01 Пространства</div>
+      <a class="row" href="#">Общее<em>2 проекта</em></a>
+      <a class="row proj on" href="#"><i class="dot" style="--c:#ff6a00"></i>Acme Freight</a>
+      <a class="row board on" href="#">Логотип-ромб<em>24</em></a>
+      <a class="row board" href="#">Обложка FB-страницы<em>8</em></a>
+      <a class="row board" href="#">Reels · найм водителей<em>12</em></a>
+      <a class="row proj" href="#"><i class="dot" style="--c:#2563eb"></i>Steady Miles</a>
+      <a class="row board" href="#">Знак для кабины<em>4</em></a>
+      <button class="row add">+ Доска</button>
+    </div>
+    <div class="side-sec">
+      <div class="side-h">/02 Банки</div>
+      <a class="row" href="#">Закреплённые ассеты<em>6</em></a>
+      <a class="row" href="#">Референсы<em>14</em></a>
+      <a class="row" href="#">Банк креативов<em>3</em></a>
+    </div>
+    <div class="side-sec">
+      <div class="side-h">/03 Правила LLM</div>
+      <a class="row" href="#">Стиль «ромб + маскот»<em>проект</em></a>
+      <a class="row" href="#">Палитра ACME<em>орг</em></a>
+      <button class="row add">+ Правило</button>
+    </div>
+    <div class="side-foot">
+      <span class="st ok"></span>OpenRouter · 3 ключа · очередь 2/3
+    </div>
+  </aside>
+
+  <!-- ===== CHAT ===== -->
+  <section class="chat">
+    <div class="lessons">
+      <span class="lbl">Уроки в контексте</span>
+      <span class="pill">орг · палитра навы+оранж</span>
+      <span class="pill">проект · гарнитура: где кончается микрофон</span>
+      <span class="pill off">доска · Flare коверкает текст</span>
+    </div>
+    <div class="msgs">
+      <div class="msg me">
+        <div class="who">Ты<time>14:02</time></div>
+        <p>Очки оставляем из image 1, всё остальное берём из image 2. Текст по дуге убрать, оставить ACME внизу.</p>
+        <div class="atts"><span class="att">image 1 · очки</span><span class="att">image 2 · главный</span></div>
+      </div>
+      <div class="msg ai">
+        <div class="who">Claude · Opus 5.5<time>14:02</time></div>
+        <p>Собрал режим правки. image 2 — источник композиции и палитры, из image 1 беру только форму очков. Текст по дуге в <code>forbidden</code>.</p>
+        <div class="pcard">
+          <div class="pcard-h"><b>Промпт v3</b><span class="mono">parent v2 · diff</span></div>
+          <pre>{
+  "mode": "edit",
+  "keep_unchanged": ["diamond frame", "palette", "mascot pose"],
+  "changes": ["glasses ← image 1", "remove arc text"],
+  "forbidden": ["arc text", "extra icons"],
+  "composition": { "safe_margin": "8%", "text_zone": "bottom 18%" }
+}</pre>
+          <div class="pcard-f">
+            <span class="mono">sunburst · xhigh · 1:1 · auto</span>
+            <button class="btn primary">Сгенерировать ×2</button>
+          </div>
+        </div>
+      </div>
+      <div class="msg me">
+        <div class="who">Ты<time>14:09</time></div>
+        <p>Давай вариант под Reels 9:16, маскот крупно, низ свободен под CTA.</p>
+      </div>
+    </div>
+    <div class="composer">
+      <div class="refs">
+        <span class="ref"><svg><use href="#logo"/></svg>image 1 <em>очки</em></span>
+        <span class="ref"><svg><use href="#logo"/></svg>image 2 <em>главный</em></span>
+        <button class="ref add">+ референс</button>
+      </div>
+      <textarea rows="2" placeholder="Сообщение, Ctrl+V картинку, перетащи из ленты…"></textarea>
+      <div class="composer-f">
+        <span class="mono muted">opus-5.5 · ctx 18k · $0.04</span>
+        <button class="btn primary">Отправить</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEED ===== -->
+  <section class="feed">
+    <div class="feed-h">
+      <div class="filters">
+        <span class="f on">все</span><span class="f">v3</span><span class="f">9:16</span><span class="f">sunburst</span><span class="f">в банке</span>
+      </div>
+      <div class="view"><span class="mono">сетка по AR</span><button class="btn sm">зоны: вкл</button></div>
+    </div>
+
+    <!-- группа 1:1 -->
+    <div class="group" style="--ar:1/1; --cw:176px">
+      <div class="group-h">
+        <b>v3</b><span class="mono">1:1 · 4 генерации · $0.52 · 14:03</span>
+        <span class="group-sp"></span>
+        <button class="btn sm">повторить</button><button class="btn sm">diff v2</button>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="img"><svg><use href="#logo"/></svg>
+            <div class="badges"><span>sunburst</span><span>xhigh</span><span>1024×1024</span></div>
+          </div>
+          <div class="card-f">
+            <span class="mono">$0.13 · 41с</span>
+            <div class="acts"><button title="В банк">◇</button><button title="В работу">▶</button><button title="Внимание">!</button></div>
+          </div>
+        </article>
+        <article class="card picked">
+          <div class="img"><svg><use href="#logo"/></svg>
+            <div class="badges"><span>sunburst</span><span>xhigh</span><span>1024×1024</span></div>
+            <span class="tag work">в работе · FB обложка</span>
+          </div>
+          <div class="card-f">
+            <span class="mono">$0.13 · 44с</span>
+            <div class="acts"><button>◇</button><button class="on">▶</button><button>!</button></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="img"><svg><use href="#logo"/></svg>
+            <div class="badges"><span>flare</span><span>medium</span><span>1024×1024</span></div>
+            <span class="tag note">внимание −</span>
+          </div>
+          <div class="card-f">
+            <span class="mono">$0.03 · 12с</span>
+            <div class="acts"><button>◇</button><button>▶</button><button class="on">!</button></div>
+          </div>
+        </article>
+        <article class="card running">
+          <div class="img"><div class="prog"><i></i></div><span class="mono">sunburst · max · 2:18</span>
+            <div class="badges"><span>sunburst</span><span>max</span><span>—</span></div>
+          </div>
+          <div class="card-f"><span class="mono">в очереди 1/3</span><div class="acts"><button>✕</button></div></div>
+        </article>
+      </div>
+    </div>
+
+    <!-- группа 9:16 -->
+    <div class="group" style="--ar:9/16; --cw:150px">
+      <div class="group-h">
+        <b>v4</b><span class="mono">9:16 · Reels · 3 генерации · $0.41 · 14:10</span>
+        <span class="group-sp"></span>
+        <span class="mono muted">зоны Meta 9:16</span>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="img tall"><svg><use href="#logo"/></svg>
+            <div class="zones"><i class="z t"></i><i class="z b"></i><i class="z l"></i><i class="z r"></i><i class="z btn"></i></div>
+            <div class="badges"><span>sunburst</span><span>high</span><span>1024×1536</span></div>
+          </div>
+          <div class="card-f"><span class="mono">$0.11 · 38с</span><div class="acts"><button>◇</button><button>▶</button><button>!</button></div></div>
+        </article>
+        <article class="card">
+          <div class="img tall"><svg><use href="#logo"/></svg>
+            <div class="zones"><i class="z t"></i><i class="z b"></i><i class="z l"></i><i class="z r"></i><i class="z btn"></i></div>
+            <div class="badges"><span>nano-banana</span><span>2K</span><span>1152×2048</span></div>
+            <span class="tag bank">в банке</span>
+          </div>
+          <div class="card-f"><span class="mono">$0.09 · 21с</span><div class="acts"><button class="on">◇</button><button>▶</button><button>!</button></div></div>
+        </article>
+        <article class="card failed">
+          <div class="img tall"><span class="err">502 · модель упала, не тарифицировано</span>
+            <div class="badges"><span>flare</span><span>low</span><span>—</span></div>
+          </div>
+          <div class="card-f"><span class="mono">$0.00</span><div class="acts"><button>↻</button></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GENERATION PANEL ===== -->
+  <aside class="gen">
+    <div class="gen-h"><span class="side-h">/04 Генерация</span><span class="preset"><b class="on">Draft</b><b>Final</b><b>+</b></span></div>
+    <label class="fld"><span>model</span>
+      <select><option>openai/gpt-image-2.5-sunburst</option><option>openai/gpt-image-2.5-flare</option><option>google/gemini-nano-banana-2.1</option></select></label>
+    <div class="fld"><span>quality</span>
+      <div class="seg"><b>low</b><b>medium</b><b class="on">high</b><b>xhigh</b><b>max</b></div></div>
+    <div class="fld"><span>resolution <small>nano-banana</small></span>
+      <div class="seg dis"><b>1K</b><b class="on">2K</b><b>4K</b></div></div>
+    <div class="fld"><span>aspect</span>
+      <div class="ars">
+        <i style="--w:1;--h:1" class="on">1:1</i><i style="--w:4;--h:5">4:5</i><i style="--w:9;--h:16">9:16</i><i style="--w:16;--h:9">16:9</i><i style="--w:3;--h:2">3:2</i><i style="--w:21;--h:9">21:9</i>
+      </div></div>
+    <div class="fld"><span>background</span>
+      <div class="seg"><b class="on">auto</b><b>opaque</b><b>transparent</b></div></div>
+    <div class="fld row2"><span>n</span><div class="seg"><b>1</b><b class="on">2</b><b>4</b></div></div>
+    <div class="fld"><span>референсы <small>2 / 16</small></span>
+      <div class="refs col">
+        <span class="ref"><svg><use href="#logo"/></svg>image 1 <em>очки</em></span>
+        <span class="ref"><svg><use href="#logo"/></svg>image 2 <em>главный</em></span>
+      </div></div>
+    <div class="fld"><span>назначение</span>
+      <div class="pills"><span class="pill">найм водителей</span><span class="pill">FB обложка 820×312</span><span class="pill add">+</span></div></div>
+    <div class="est"><span>оценка</span><b>≈ $0.26 · 2 × xhigh</b></div>
+    <button class="btn primary big">Сгенерировать</button>
+    <div class="mono muted small">файл: acme_logo-romb_v3_sunburst-xhigh_1x1_02.png</div>
+  </aside>
+
+  <!-- ===== PM NOTES WIDGET ===== -->
+  <div class="notes open">
+    <button class="notes-pill">✎ Заметки<em>3</em></button>
+    <div class="notes-box">
+      <div class="notes-h"><b>Заметки PM</b><span class="seg xs"><b class="on">идея</b><b>правило</b><b>баг</b></span><button class="x">—</button></div>
+      <ul>
+        <li><i class="k idea">идея</i>показывать diff промпта прямо в карточке генерации<time>14:04</time></li>
+        <li><i class="k rule">правило</i>Final всегда через Sunburst xhigh+<time>13:50</time></li>
+        <li><i class="k bug">баг</i>оверлей зон не скрывается после смены AR<time>13:41</time></li>
+      </ul>
+      <textarea rows="2" placeholder="Мысль — идея, правило или баг…"></textarea>
+      <div class="notes-f"><span class="mono muted">доска · Логотип-ромб</span><button class="btn sm primary">Записать</button></div>
+    </div>
+  </div>
+</div>
