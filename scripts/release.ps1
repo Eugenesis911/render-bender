@@ -80,6 +80,16 @@ if (-not $SkipChecks) {
   Invoke-Step 'test' { pnpm test }
 }
 
+# черновик заранее: если релиза нет, electron-builder создаёт его из параллельных загрузок и получаются два
+# черновика с одним тегом (так было с v0.4.0). С готовым черновиком он просто грузит в него.
+if (-not $DryRun) {
+  $repo = 'Eugenesis911/render-bender'
+  gh release view "v$version" --repo $repo *> $null
+  if ($LASTEXITCODE) {
+    Invoke-Step "черновик v$version" { gh release create "v$version" --repo $repo --draft --title $version --notes-file $notes }
+  }
+}
+
 Invoke-Step "Windows ($publish)" {
   pnpm build
   if ($LASTEXITCODE) { return }
